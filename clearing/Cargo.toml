@@ -1,0 +1,44 @@
+[package]
+name = "clearing"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+homepage = "https://realm.mpge.dev"
+repository = "https://github.com/mpge/realm-examples"
+description = "A playable multiplayer meadow built with Realm"
+
+[lib]
+name = "app"
+
+[[bin]]
+name = "server"
+path = "src/bin/server.rs"
+required-features = ["server"]
+
+[[bin]]
+name = "client"
+path = "src/bin/client.rs"
+required-features = ["client"]
+
+[features]
+default = ["server", "client"]
+server = ["realm/server", "dep:laravel-rust"]
+client = ["realm/client", "dep:clap", "dep:console", "dep:reqwest"]
+
+[dependencies]
+realm = { package = "realm-engine", git = "https://github.com/mpge/realm", default-features = false }
+laravel-rust = { version = "0.1.5", default-features = false, features = ["database-sqlite"], optional = true }
+serde = { version = "1", features = ["derive"] }
+clap = { version = "4", features = ["derive", "env"], optional = true }
+console = { version = "0.16", optional = true }
+reqwest = { version = "0.13", default-features = false, features = ["blocking", "json", "native-tls"], optional = true }
+
+[dev-dependencies]
+realm = { package = "realm-engine", git = "https://github.com/mpge/realm", default-features = false, features = ["testing"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "time"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"

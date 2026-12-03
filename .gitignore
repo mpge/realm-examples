@@ -1,0 +1,7 @@
+/target/
+.env
+.env.testing
+/clearing/storage/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal

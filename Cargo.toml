@@ -1,0 +1,3 @@
+[workspace]
+members = ["clearing"]
+resolver = "3"
